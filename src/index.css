@@ -1,0 +1,350 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Share+Tech+Mono&display=swap');
+
+
+:root {
+
+  --bg:
+    #020604;
+
+  --panel:
+    rgba(4, 15, 8, 0.88);
+
+  --panel-light:
+    rgba(12, 40, 16, 0.65);
+
+
+  --green:
+    #72ff7a;
+
+  --green-bright:
+    #a2ff9d;
+
+  --green-dark:
+    #17451d;
+
+
+  --orange:
+    #ff8a24;
+
+
+  --border:
+    rgba(114,255,122,.55);
+
+
+  --text:
+    #c9ffd0;
+
+
+  --text-dim:
+    rgba(201,255,208,.55);
+
+
+  --shadow:
+    0 0 18px rgba(90,255,110,.25);
+
+
+  font-family:
+    "Share Tech Mono",
+    monospace;
+
+
+  color:
+    var(--text);
+
+
+  background:
+    var(--bg);
+
+}
+
+
+
+* {
+
+  box-sizing:
+    border-box;
+
+}
+
+
+
+html,
+body,
+#root {
+
+  width:
+    100%;
+
+  min-height:
+    100%;
+
+  margin:
+    0;
+
+
+  background:
+    var(--bg);
+
+
+  color:
+    var(--text);
+
+}
+
+
+
+body {
+
+
+  overflow-x:
+    hidden;
+
+
+  image-rendering:
+    pixelated;
+
+
+}
+
+
+
+/*
+ CYBER TEXT
+*/
+
+
+h1,
+h2,
+h3,
+strong {
+
+  font-family:
+    "Orbitron",
+    sans-serif;
+
+
+  letter-spacing:
+    2px;
+
+
+  text-transform:
+    uppercase;
+
+
+}
+
+
+
+/*
+ BUTTON RESET
+*/
+
+
+button {
+
+  font-family:
+    "Share Tech Mono",
+    monospace;
+
+
+  color:
+    var(--green);
+
+
+  background:
+    transparent;
+
+
+  border:
+    none;
+
+
+  cursor:
+    pointer;
+
+
+}
+
+
+
+/*
+ MAIN CYBER PANEL
+*/
+
+
+.cyber-panel {
+
+
+  position:
+    relative;
+
+
+  background:
+    var(--panel);
+
+
+  border:
+    2px solid var(--border);
+
+
+  box-shadow:
+    var(--shadow);
+
+
+}
+
+
+
+/*
+ TECHNO CORNERS
+*/
+
+
+.cyber-panel::before,
+.cyber-panel::after {
+
+
+  content:"";
+
+
+  position:absolute;
+
+
+  width:
+    18px;
+
+
+  height:
+    18px;
+
+
+}
+
+
+
+.cyber-panel::before {
+
+
+  top:
+    -2px;
+
+
+  left:
+    -2px;
+
+
+  border-top:
+    3px solid var(--green);
+
+
+  border-left:
+    3px solid var(--green);
+
+
+}
+
+
+
+.cyber-panel::after {
+
+
+  bottom:
+    -2px;
+
+
+  right:
+    -2px;
+
+
+  border-right:
+    3px solid var(--green);
+
+
+  border-bottom:
+    3px solid var(--green);
+
+
+}
+
+
+
+/*
+ CRT EFFECT
+*/
+
+
+.crt-overlay {
+
+
+  position:
+    fixed;
+
+
+  inset:
+    0;
+
+
+  pointer-events:
+    none;
+
+
+  z-index:
+    100;
+
+
+  background:
+    repeating-linear-gradient(
+
+      to bottom,
+
+      rgba(255,255,255,.025) 0px,
+
+      rgba(255,255,255,.025) 1px,
+
+      transparent 2px,
+
+      transparent 4px
+
+    );
+
+
+}
+
+
+
+/*
+ SCAN LINE
+*/
+
+
+.cyber-scan {
+
+
+  animation:
+    scan 5s linear infinite;
+
+
+}
+
+
+
+@keyframes scan {
+
+
+  from {
+
+    transform:
+      translateY(-100%);
+
+  }
+
+
+  to {
+
+    transform:
+      translateY(100%);
+
+  }
+
+
+}

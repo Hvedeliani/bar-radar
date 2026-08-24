@@ -1,0 +1,1590 @@
+:root {
+  --bg: #020604;
+  --bg-elevated: #050b07;
+  --panel: rgba(4, 13, 7, 0.94);
+
+  --phosphor: #8dff7a;
+  --phosphor-bright: #c0ffad;
+  --phosphor-mid: #67ce63;
+  --phosphor-dim: #39763d;
+  --phosphor-deep: #18371e;
+
+  --hot: #ff7b39;
+  --hot-bright: #ff9a54;
+
+  --line: rgba(118, 255, 107, 0.36);
+  --line-strong: rgba(139, 255, 123, 0.62);
+
+  --display-font:
+    "Arial Narrow",
+    "Roboto Condensed",
+    "Helvetica Neue",
+    Arial,
+    sans-serif;
+
+  --terminal-font:
+    "SFMono-Regular",
+    "SF Mono",
+    "Roboto Mono",
+    "Courier New",
+    monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.app-shell {
+  position: relative;
+
+  width: 100%;
+  max-width: 430px;
+  min-height: 100dvh;
+
+  margin: 0 auto;
+  padding-bottom: 80px;
+
+  overflow: hidden;
+
+  color: var(--phosphor);
+
+  background:
+    radial-gradient(
+      circle at 50% -10%,
+      rgba(54, 161, 65, 0.12),
+      transparent 38%
+    ),
+    var(--bg);
+
+  border-left: 2px solid rgba(126, 255, 111, 0.18);
+  border-right: 2px solid rgba(126, 255, 111, 0.18);
+}
+
+/* CRT */
+
+.crt-overlay {
+  position: fixed;
+  inset: 0;
+
+  z-index: 1000;
+
+  pointer-events: none;
+
+  opacity: 0.028;
+
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 3px,
+      rgba(180, 255, 170, 0.75) 4px,
+      transparent 5px
+    );
+}
+
+/* HEADER */
+
+.header {
+  height: 82px;
+
+  padding:
+    max(15px, env(safe-area-inset-top))
+    16px
+    10px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+
+  border-bottom: 2px solid var(--line);
+
+  background: rgba(2, 7, 4, 0.97);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.brand-icon {
+  width: 41px;
+  height: 41px;
+
+  color: var(--phosphor-bright);
+
+  filter:
+    drop-shadow(0 0 4px rgba(121, 255, 105, 0.35))
+    drop-shadow(0 0 8px rgba(121, 255, 105, 0.12));
+}
+
+.brand-icon svg {
+  width: 100%;
+  height: 100%;
+
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+}
+
+.brand-title h1 {
+  margin: 0;
+
+  font-family: var(--display-font);
+
+  font-size: 23px;
+  font-weight: 800;
+
+  line-height: 1;
+
+  letter-spacing: 0.8px;
+
+  color: var(--phosphor-bright);
+
+  text-shadow:
+    0 0 5px rgba(132, 255, 111, 0.35),
+    0 0 11px rgba(132, 255, 111, 0.14);
+}
+
+.brand-title span {
+  display: block;
+
+  margin-top: 5px;
+
+  font-family: var(--terminal-font);
+
+  font-size: 7px;
+  font-weight: 700;
+
+  letter-spacing: 2.2px;
+
+  color: var(--phosphor-dim);
+}
+
+.city-selector {
+  margin-bottom: 2px;
+
+  padding: 8px 9px;
+
+  display: flex;
+  gap: 7px;
+  align-items: center;
+
+  border: 2px solid rgba(121, 255, 105, 0.28);
+  border-radius: 7px;
+
+  background: rgba(8, 20, 10, 0.82);
+
+  color: var(--phosphor-mid);
+
+  font-family: var(--terminal-font);
+
+  font-size: 9px;
+  font-weight: 700;
+
+  letter-spacing: 0.7px;
+}
+
+/* TOP NAVIGATION */
+
+.top-navigation {
+  height: 46px;
+
+  padding-inline: 10px;
+
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+
+  border-bottom: 2px solid var(--line);
+
+  background: rgba(2, 7, 4, 0.98);
+}
+
+.top-navigation button {
+  position: relative;
+
+  border: 0;
+  background: transparent;
+
+  color: var(--phosphor-dim);
+
+  font-family: var(--display-font);
+
+  font-size: 10px;
+  font-weight: 800;
+
+  letter-spacing: 0.45px;
+}
+
+.top-navigation button.active {
+  color: var(--phosphor-bright);
+
+  text-shadow: 0 0 7px rgba(132, 255, 111, 0.3);
+}
+
+.top-navigation button.active::after {
+  content: '';
+
+  position: absolute;
+
+  height: 3px;
+
+  left: 11px;
+  right: 11px;
+  bottom: -1px;
+
+  background: var(--phosphor-bright);
+
+  box-shadow:
+    0 0 6px var(--phosphor),
+    0 0 13px rgba(132, 255, 111, 0.4);
+}
+
+/* MAP */
+
+.map-panel {
+  position: relative;
+
+  height: 500px;
+
+  overflow: hidden;
+
+  border-bottom: 2px solid var(--line);
+
+  background:
+    radial-gradient(
+      circle at 50% 58%,
+      rgba(45, 146, 49, 0.18),
+      transparent 24%
+    ),
+    #030905;
+}
+
+/* REAL MAP */
+
+.real-map {
+  position: absolute;
+  inset: 0;
+
+  z-index: 1;
+
+  width: 100%;
+  height: 100%;
+
+  background: #020604;
+}
+
+/*
+ * Настоящие OSM tiles превращаем
+ * в зелёно-чёрную карту BAR RADAR.
+ */
+.real-map .leaflet-tile-pane {
+  filter:
+    grayscale(1)
+    invert(1)
+    sepia(1)
+    hue-rotate(55deg)
+    saturate(5.2)
+    brightness(0.78)
+    contrast(1.65);
+
+  /*
+   * Добавляем очень слабое зелёное свечение.
+   * Оно визуально утолщает дороги и контуры зданий.
+   */
+  filter:
+    grayscale(1)
+    invert(1)
+    sepia(1)
+    hue-rotate(55deg)
+    saturate(5.2)
+    brightness(0.78)
+    contrast(1.65)
+    drop-shadow(0 0 1px rgba(100, 255, 90, 0.24));
+}
+
+.real-map .leaflet-tile {
+  opacity: 1;
+}
+
+/*
+ * Убираем стандартные элементы Leaflet,
+ * кроме обязательной атрибуции карты.
+ */
+.real-map .leaflet-control-container {
+  font-family: var(--terminal-font);
+}
+
+.real-map .leaflet-control-attribution {
+  padding: 2px 5px;
+
+  border-radius: 4px 0 0 0;
+
+  background: rgba(2, 8, 4, 0.72);
+
+  color: rgba(110, 205, 105, 0.48);
+
+  font-size: 6px;
+}
+
+.real-map .leaflet-control-attribution a {
+  color: rgba(130, 225, 120, 0.6);
+}
+
+/*
+ * Не даём Leaflet UI вылезать поверх
+ * игровых элементов BAR RADAR.
+ */
+.real-map .leaflet-pane {
+  z-index: 1;
+}
+
+.real-map .leaflet-control-container {
+  position: relative;
+  z-index: 5;
+}
+
+
+
+/* BAR RADAR MAP COLOR FILTER */
+
+.map-phosphor-filter {
+  position: absolute;
+  inset: 0;
+
+  z-index: 2;
+
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      circle at 49% 57%,
+      rgba(81, 255, 74, 0.06),
+      transparent 32%
+    ),
+    rgba(0, 15, 4, 0.04);
+}
+
+/* RADAR GRID */
+
+.map-grid-overlay {
+  position: absolute;
+  inset: 0;
+
+  z-index: 3;
+
+  pointer-events: none;
+
+  opacity: 0.045;
+
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0,
+      transparent 63px,
+      rgba(111, 255, 96, 0.4) 64px,
+      transparent 65px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0,
+      transparent 63px,
+      rgba(111, 255, 96, 0.4) 64px,
+      transparent 65px
+    );
+}
+
+/* MAP EDGE SHADOW */
+
+.map-glow {
+  position: absolute;
+  inset: 0;
+
+  z-index: 4;
+
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.5),
+      transparent 11% 89%,
+      rgba(0, 0, 0, 0.5)
+    ),
+    linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.28),
+      transparent 13% 82%,
+      rgba(0, 0, 0, 0.58)
+    );
+}
+
+/* USER POSITION */
+
+.user-position {
+  position: absolute;
+
+  z-index: 12;
+
+  left: 49%;
+  top: 57%;
+
+  width: 20px;
+  height: 20px;
+
+  transform: translate(-50%, -50%);
+}
+
+.user-core {
+  position: absolute;
+
+  z-index: 3;
+
+  left: 50%;
+  top: 50%;
+
+  width: 15px;
+  height: 15px;
+
+  transform: translate(-50%, -50%);
+
+  border: 3px solid #e2ffdd;
+  border-radius: 50%;
+
+  background: var(--phosphor);
+
+  box-shadow:
+    0 0 5px var(--phosphor),
+    0 0 15px rgba(110, 255, 94, 0.9),
+    0 0 30px rgba(110, 255, 94, 0.4);
+}
+
+.user-ring {
+  position: absolute;
+
+  left: 50%;
+  top: 50%;
+
+  transform: translate(-50%, -50%);
+
+  border: 2px solid rgba(137, 255, 119, 0.46);
+  border-radius: 50%;
+}
+
+.ring-one {
+  width: 74px;
+  height: 74px;
+}
+
+.ring-two {
+  width: 146px;
+  height: 146px;
+
+  opacity: 0.48;
+}
+
+/* BAR PINS */
+
+.bar-pin {
+  position: absolute;
+
+  z-index: 15;
+
+  transform: translate(-50%, -50%);
+
+  display: flex;
+  align-items: stretch;
+
+  padding: 0;
+
+  border: 2px solid rgba(125, 255, 109, 0.55);
+  border-radius: 7px;
+
+  background:
+    linear-gradient(
+      100deg,
+      rgba(5, 19, 8, 0.98),
+      rgba(2, 8, 4, 0.97)
+    );
+
+  color: var(--phosphor-bright);
+
+  box-shadow:
+    0 4px 18px rgba(0, 0, 0, 0.58),
+    0 0 9px rgba(107, 255, 92, 0.06),
+    inset 0 0 12px rgba(107, 255, 92, 0.035);
+
+  overflow: hidden;
+
+  text-align: left;
+}
+
+.pin-symbol {
+  width: 39px;
+  min-height: 50px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  border-right: 2px solid rgba(126, 255, 110, 0.28);
+
+  background: rgba(27, 72, 31, 0.21);
+}
+
+.pin-symbol svg {
+  width: 20px;
+  height: 20px;
+
+  fill: currentColor;
+}
+
+.pin-symbol span {
+  width: 9px;
+  height: 9px;
+
+  border: 2px solid currentColor;
+  border-radius: 50%;
+
+  box-shadow: 0 0 7px currentColor;
+}
+
+.pin-data {
+  min-width: 90px;
+
+  padding: 8px 9px 7px;
+}
+
+.pin-data strong {
+  display: block;
+
+  font-family: var(--display-font);
+
+  font-size: 12px;
+  font-weight: 900;
+
+  line-height: 1;
+
+  letter-spacing: 0.45px;
+}
+
+.pin-meta {
+  margin-top: 6px;
+
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.pin-meta span {
+  font-family: var(--terminal-font);
+
+  font-size: 6px;
+  font-weight: 800;
+}
+
+.pin-meta b {
+  font-family: var(--terminal-font);
+
+  font-size: 8px;
+  font-weight: 700;
+
+  color: var(--phosphor-mid);
+}
+
+.bar-pin.hot {
+  border-color: rgba(255, 116, 52, 0.78);
+
+  box-shadow:
+    0 4px 18px rgba(0, 0, 0, 0.6),
+    0 0 11px rgba(255, 116, 52, 0.1);
+}
+
+.bar-pin.hot .pin-symbol {
+  color: var(--hot-bright);
+
+  border-right-color: rgba(255, 116, 52, 0.36);
+
+  background: rgba(112, 40, 13, 0.3);
+}
+
+.bar-pin.hot .pin-data strong {
+  color: #ffd2bd;
+}
+
+.bar-pin.hot .vibe {
+  color: var(--hot);
+}
+
+.bar-pin.active .pin-symbol {
+  color: var(--phosphor-bright);
+}
+
+.bar-pin.light {
+  opacity: 0.84;
+}
+
+/* FLOATING CONTROLS */
+
+.floating-controls {
+  position: absolute;
+
+  z-index: 25;
+
+  right: 14px;
+  bottom: 62px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.floating-controls button {
+  width: 48px;
+  height: 48px;
+
+  display: grid;
+  place-items: center;
+
+  border: 2px solid var(--line-strong);
+  border-radius: 9px;
+
+  background: rgba(4, 14, 7, 0.96);
+
+  color: var(--phosphor-bright);
+
+  box-shadow:
+    0 3px 14px rgba(0, 0, 0, 0.6),
+    0 0 8px rgba(104, 255, 91, 0.06),
+    inset 0 0 10px rgba(104, 255, 91, 0.04);
+}
+
+.floating-controls svg {
+  width: 23px;
+  height: 23px;
+
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* PET SIGNAL */
+
+.pet-signal {
+  position: absolute;
+
+  z-index: 25;
+
+  left: 14px;
+  bottom: 65px;
+
+  padding: 8px 10px;
+
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  border: 2px solid rgba(126, 255, 110, 0.3);
+  border-radius: 6px;
+
+  background: rgba(2, 11, 5, 0.92);
+
+  color: var(--phosphor-mid);
+
+  font-family: var(--terminal-font);
+
+  font-size: 8px;
+  font-weight: 800;
+
+  letter-spacing: 0.8px;
+
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.5);
+}
+
+.pet-dot {
+  width: 8px;
+  height: 8px;
+
+  border-radius: 50%;
+
+  background: var(--hot);
+
+  box-shadow: 0 0 8px rgba(255, 116, 52, 0.72);
+}
+
+/* COORDINATES */
+
+.map-coordinate {
+  position: absolute;
+
+  z-index: 25;
+
+  left: 14px;
+  right: 14px;
+  bottom: 15px;
+
+  display: flex;
+  justify-content: space-between;
+
+  color: rgba(100, 205, 95, 0.6);
+
+  font-family: var(--terminal-font);
+
+  font-size: 6px;
+  font-weight: 700;
+
+  letter-spacing: 1.1px;
+}
+
+/* RECOMMENDATIONS */
+
+.recommendations {
+  padding: 16px 13px 23px;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(9, 25, 11, 0.25),
+      transparent 45%
+    ),
+    var(--bg);
+}
+
+.recommendations-header {
+  margin-bottom: 10px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.recommendations-header h2 {
+  margin: 0;
+
+  color: var(--phosphor-bright);
+
+  font-family: var(--display-font);
+
+  font-size: 17px;
+  font-weight: 900;
+
+  letter-spacing: 0.4px;
+
+  text-shadow: 0 0 7px rgba(132, 255, 111, 0.22);
+}
+
+.recommendations-header button {
+  padding: 5px 0;
+
+  border: 0;
+  background: transparent;
+
+  color: var(--phosphor-mid);
+
+  font-family: var(--display-font);
+
+  font-size: 8px;
+  font-weight: 800;
+}
+
+.ranking-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.ranking-card {
+  min-height: 61px;
+
+  padding: 7px 10px;
+
+  display: grid;
+  grid-template-columns: 27px 1fr auto;
+  gap: 7px;
+  align-items: center;
+
+  border: 2px solid rgba(125, 255, 108, 0.4);
+  border-radius: 8px;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(7, 20, 9, 0.94),
+      rgba(3, 10, 5, 0.92)
+    );
+
+  color: inherit;
+
+  text-align: left;
+
+  box-shadow:
+    inset 0 0 10px rgba(107, 255, 92, 0.025),
+    0 3px 10px rgba(0, 0, 0, 0.28);
+}
+
+.ranking-number {
+  color: rgba(101, 204, 96, 0.48);
+
+  font-family: var(--terminal-font);
+
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.ranking-name-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ranking-name-row strong {
+  color: var(--phosphor-bright);
+
+  font-family: var(--display-font);
+
+  font-size: 13px;
+  font-weight: 900;
+
+  letter-spacing: 0.25px;
+}
+
+.ranking-main > span {
+  display: block;
+
+  margin-top: 5px;
+
+  color: var(--phosphor-mid);
+
+  font-family: var(--terminal-font);
+
+  font-size: 7px;
+  font-weight: 700;
+
+  letter-spacing: 0.35px;
+}
+
+.heat {
+  display: flex;
+  gap: 1px;
+}
+
+.heat svg {
+  width: 11px;
+  height: 11px;
+
+  fill: var(--hot);
+}
+
+.ranking-count {
+  min-width: 42px;
+
+  text-align: right;
+}
+
+.ranking-count strong {
+  display: block;
+
+  color: var(--phosphor-bright);
+
+  font-family: var(--terminal-font);
+
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.ranking-count span {
+  color: var(--phosphor-dim);
+
+  font-family: var(--terminal-font);
+
+  font-size: 6px;
+  font-weight: 700;
+}
+
+/* BOTTOM NAV */
+
+.bottom-navigation {
+  position: fixed;
+
+  z-index: 100;
+
+  left: 50%;
+  bottom: 0;
+
+  width: 100%;
+  max-width: 430px;
+  height: calc(70px + env(safe-area-inset-bottom));
+
+  padding-bottom: env(safe-area-inset-bottom);
+
+  transform: translateX(-50%);
+
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+
+  border-top: 2px solid rgba(126, 255, 110, 0.36);
+
+  background: rgba(2, 8, 4, 0.98);
+
+  backdrop-filter: blur(12px);
+
+  box-shadow:
+    0 -5px 16px rgba(0, 0, 0, 0.5),
+    0 -1px 8px rgba(110, 255, 95, 0.03);
+}
+
+.bottom-navigation button {
+  border: 0;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+
+  background: transparent;
+
+  color: var(--phosphor-dim);
+}
+
+.bottom-navigation button > span {
+  width: 25px;
+  height: 25px;
+
+  display: grid;
+  place-items: center;
+
+  font-size: 25px;
+  line-height: 1;
+}
+
+.bottom-navigation button b {
+  font-family: var(--display-font);
+
+  font-size: 7px;
+  font-weight: 800;
+
+  letter-spacing: 0.45px;
+}
+
+.bottom-navigation .active {
+  color: var(--phosphor-bright);
+
+  text-shadow: 0 0 8px rgba(128, 255, 109, 0.5);
+}
+
+.nav-radar svg {
+  width: 25px;
+  height: 25px;
+
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.3;
+}
+
+.nav-profile {
+  border: 2px solid currentColor;
+  border-radius: 50%;
+}
+
+/* MAPLIBRE MOBILE FIXES */
+
+
+
+/* DESKTOP PREVIEW */
+
+@media (min-width: 700px) {
+  body {
+    padding: 24px 0;
+
+    background:
+      radial-gradient(
+        circle,
+        #121612,
+        #070908 70%
+      );
+  }
+
+  .app-shell {
+    min-height: calc(100vh - 48px);
+
+    border: 2px solid rgba(123, 255, 107, 0.19);
+    border-radius: 28px;
+
+    box-shadow:
+      0 30px 100px rgba(0, 0, 0, 0.82),
+      0 0 30px rgba(91, 255, 74, 0.04);
+  }
+
+  .bottom-navigation {
+    bottom: 24px;
+
+    border-radius: 0 0 28px 28px;
+  }
+}
+/* =========================================================
+   BAR RADAR — REAL MAP MARKERS
+   ========================================================= */
+
+/*
+ * Leaflet создаёт дополнительную прозрачную обёртку
+ * вокруг наших HTML-маркеров.
+ */
+.bar-marker-container,
+.user-marker-container {
+  background: transparent !important;
+  border: 0 !important;
+}
+
+
+/* =========================================================
+   BAR DOT
+   ========================================================= */
+
+.bar-map-dot {
+  position: relative;
+
+  width: 20px;
+  height: 20px;
+
+  display: grid;
+  place-items: center;
+
+  border: 1.5px solid rgba(135, 255, 115, 0.55);
+  border-radius: 50%;
+
+  background: rgba(2, 10, 4, 0.92);
+
+  box-shadow:
+    0 0 7px rgba(111, 255, 95, 0.16),
+    inset 0 0 5px rgba(111, 255, 95, 0.08);
+}
+
+.bar-map-dot-core {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: var(--phosphor-bright);
+
+  box-shadow:
+    0 0 5px var(--phosphor),
+    0 0 9px rgba(130, 255, 110, 0.55);
+}
+
+
+/*
+ * Выбранные нами тестовые / featured бары.
+ *
+ * Это НЕ статус загруженности.
+ * Просто визуальное выделение.
+ */
+.bar-map-dot.featured {
+  border-color: rgba(255, 123, 57, 0.75);
+
+  box-shadow:
+    0 0 8px rgba(255, 123, 57, 0.18),
+    inset 0 0 6px rgba(255, 123, 57, 0.08);
+}
+
+.bar-map-dot.featured
+.bar-map-dot-core {
+  background: var(--hot-bright);
+
+  box-shadow:
+    0 0 5px var(--hot),
+    0 0 10px rgba(255, 123, 57, 0.5);
+}
+
+
+/* =========================================================
+   USER POSITION
+   ========================================================= */
+
+.user-map-marker {
+  position: relative;
+
+  width: 16px;
+  height: 16px;
+}
+
+
+/*
+ * Маленькая точка пользователя.
+ */
+.user-map-core {
+  position: absolute;
+
+  z-index: 5;
+
+  left: 50%;
+  top: 50%;
+
+  width: 8px;
+  height: 8px;
+
+  transform: translate(
+    -50%,
+    -50%
+  );
+
+  border: 1.5px solid #e6ffe0;
+  border-radius: 50%;
+
+  background: var(--phosphor-bright);
+
+  box-shadow:
+    0 0 5px var(--phosphor),
+    0 0 11px rgba(120, 255, 100, 0.75);
+}
+
+
+/* =========================================================
+   SONAR
+   ========================================================= */
+
+.sonar-wave {
+  position: absolute;
+
+  z-index: 1;
+
+  left: 50%;
+  top: 50%;
+
+  width: 15px;
+  height: 15px;
+
+  border:
+    1.5px solid
+    rgba(141, 255, 122, 0.28);
+
+  border-radius: 50%;
+
+  transform:
+    translate(-50%, -50%)
+    scale(0.25);
+
+  opacity: 0;
+
+  pointer-events: none;
+
+  animation:
+    bar-radar-sonar
+    3.6s
+    cubic-bezier(
+      0.15,
+      0.55,
+      0.25,
+      1
+    )
+    infinite;
+}
+
+.sonar-wave-two {
+  animation-delay: 1.8s;
+}
+
+@keyframes bar-radar-sonar {
+  0% {
+    transform:
+      translate(-50%, -50%)
+      scale(0.35);
+
+    opacity: 0.42;
+  }
+
+  25% {
+    opacity: 0.28;
+  }
+
+  65% {
+    opacity: 0.1;
+  }
+
+  100% {
+    transform:
+      translate(-50%, -50%)
+      scale(10);
+
+    opacity: 0;
+  }
+}
+
+
+/* =========================================================
+   POPUP
+   ========================================================= */
+
+.bar-radar-popup
+.leaflet-popup-content-wrapper {
+  min-width: 210px;
+
+  padding: 0;
+
+  border:
+    2px solid
+    rgba(132, 255, 112, 0.62);
+
+  border-radius: 8px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(6, 20, 9, 0.99),
+      rgba(2, 8, 4, 0.99)
+    );
+
+  color: var(--phosphor-bright);
+
+  box-shadow:
+    0 7px 24px
+      rgba(0, 0, 0, 0.75),
+    0 0 12px
+      rgba(110, 255, 95, 0.12),
+    inset 0 0 15px
+      rgba(110, 255, 95, 0.03);
+}
+
+.bar-radar-popup
+.leaflet-popup-content {
+  margin: 0;
+}
+
+.bar-radar-popup
+.leaflet-popup-tip {
+  background: #071109;
+
+  border-right:
+    1px solid
+    rgba(132, 255, 112, 0.45);
+
+  border-bottom:
+    1px solid
+    rgba(132, 255, 112, 0.45);
+}
+
+.bar-radar-popup
+.leaflet-popup-close-button {
+  top: 5px !important;
+  right: 6px !important;
+
+  color:
+    var(--phosphor-mid) !important;
+
+  font-size: 19px !important;
+}
+
+.radar-popup {
+  padding: 14px 15px 13px;
+}
+
+.radar-popup-status {
+  margin-bottom: 8px;
+
+  color: var(--phosphor-dim);
+
+  font-family:
+    var(--terminal-font);
+
+  font-size: 7px;
+  font-weight: 700;
+
+  letter-spacing: 1.6px;
+}
+
+.radar-popup-title {
+  display: block;
+
+  padding-right: 20px;
+
+  color:
+    var(--phosphor-bright);
+
+  font-family:
+    var(--display-font);
+
+  font-size: 16px;
+  font-weight: 900;
+
+  letter-spacing: 0.4px;
+
+  text-shadow:
+    0 0 7px
+    rgba(132, 255, 111, 0.28);
+}
+
+.radar-popup-description {
+  margin:
+    9px 0 10px;
+
+  color:
+    var(--phosphor-mid);
+
+  font-family:
+    var(--display-font);
+
+  font-size: 11px;
+  font-weight: 600;
+
+  line-height: 1.4;
+}
+
+.radar-popup-address {
+  padding-top: 8px;
+
+  border-top:
+    1px solid
+    rgba(120, 255, 105, 0.22);
+
+  color:
+    var(--phosphor-dim);
+
+  font-family:
+    var(--terminal-font);
+
+  font-size: 8px;
+  font-weight: 700;
+
+  letter-spacing: 0.35px;
+}
+
+
+/* =========================================================
+   REAL LEAFLET MARKERS ABOVE MAP
+   ========================================================= */
+
+.real-map
+.leaflet-marker-pane {
+  z-index: 650;
+}
+
+.real-map
+.leaflet-popup-pane {
+  z-index: 750;
+}
+
+.ranking-signal {
+  color: var(--hot);
+
+  font-size: 8px;
+
+  text-shadow:
+    0 0 6px
+    rgba(255, 123, 57, 0.5);
+}
+
+
+/*
+ * Не показываем старые статические
+ * элементы карты, если CSS ещё остался.
+ */
+.user-position,
+.bar-pin {
+  display: none;
+}
+
+
+@media (
+  prefers-reduced-motion:
+  reduce
+) {
+  .sonar-wave {
+    animation: none;
+
+    display: none;
+  }
+}
+/* =========================================================
+   PET PAGE
+   ========================================================= */
+
+/* =========================================================
+   CYBER FOX PIXEL SPRITE
+   ========================================================= */
+
+.pet-stage {
+  position: relative;
+
+  height: 330px;
+
+  overflow: hidden;
+
+  border:
+    2px solid
+    rgba(
+      126,
+      255,
+      110,
+      0.34
+    );
+
+  border-radius: 8px;
+
+  background: #020604;
+
+  box-shadow:
+    inset 0 0 35px
+    rgba(
+      72,
+      255,
+      65,
+      0.025
+    );
+}
+
+
+/*
+ * Старый фон и старые кольца
+ * нам больше не нужны.
+ */
+.pet-stage-grid,
+.pet-stage-ring {
+  display: none;
+}
+
+
+/* WHOLE CHARACTER */
+
+.cyber-fox-player {
+  position: absolute;
+
+  z-index: 10;
+
+  width: 280px;
+  height: 280px;
+
+  left: 50%;
+  top: 48%;
+
+  transform:
+    translate(
+      -50%,
+      -50%
+    );
+
+  /*
+   * Очень слабое плавание вверх-вниз.
+   * Основная анимация всё равно идёт
+   * настоящими sprite frames.
+   */
+  animation:
+    cyber-fox-float
+    4.2s
+    ease-in-out
+    infinite;
+}
+
+
+/* SPRITE FRAME */
+
+.cyber-fox-sprite {
+  position: absolute;
+
+  z-index: 2;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  background-repeat: no-repeat;
+
+  /*
+   * Sprite:
+   * 4 колонки × 2 строки.
+   */
+  background-size:
+    400%
+    200%;
+
+  /*
+   * Очень важно для pixel-art.
+   */
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+
+  /*
+   * Никакого размытия самой картинки.
+   */
+  filter:
+    drop-shadow(
+      0 0 3px
+      rgba(
+        100,
+        255,
+        80,
+        0.28
+      )
+    );
+}
+
+
+/* SHADOW */
+
+.cyber-fox-shadow {
+  position: absolute;
+
+  z-index: 1;
+
+  left: 50%;
+  bottom: 18px;
+
+  width: 145px;
+  height: 22px;
+
+  transform:
+    translateX(-50%);
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      ellipse,
+      rgba(
+        100,
+        255,
+        80,
+        0.18
+      ),
+      transparent 70%
+    );
+
+  filter:
+    blur(4px);
+}
+
+
+/* SUBTLE BODY FLOAT */
+
+@keyframes cyber-fox-float {
+  0%,
+  100% {
+    transform:
+      translate(
+        -50%,
+        -50%
+      )
+      translateY(0);
+  }
+
+  50% {
+    transform:
+      translate(
+        -50%,
+        -50%
+      )
+      translateY(-3px);
+  }
+}

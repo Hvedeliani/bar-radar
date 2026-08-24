@@ -1,0 +1,1015 @@
+/* =========================================================
+   BAR RADAR — PET SCREEN
+   ========================================================= */
+
+.pet-screen {
+  width: 100%;
+  min-height: calc(100dvh - 152px);
+
+  padding:
+    12px
+    13px
+    105px;
+
+  color: var(--phosphor);
+
+  background:
+    radial-gradient(
+      circle at 50% 31%,
+      rgba(56, 150, 55, 0.08),
+      transparent 30%
+    ),
+    #020604;
+}
+
+
+/* =========================================================
+   SYSTEM STATUS
+   ========================================================= */
+
+.pet-screen-system {
+  min-height: 32px;
+
+  padding: 0 10px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  border:
+    1px solid
+    rgba(126, 255, 110, 0.24);
+
+  background:
+    rgba(4, 15, 7, 0.72);
+
+  color:
+    var(--phosphor-dim);
+
+  font-family:
+    var(--terminal-font);
+
+  font-size: 7px;
+  font-weight: 700;
+
+  letter-spacing: 1.1px;
+}
+
+.pet-screen-system-left {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.pet-screen-online-dot {
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+
+  background:
+    var(--phosphor);
+
+  box-shadow:
+    0 0 7px
+    var(--phosphor);
+}
+
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.pet-screen-header {
+  min-height: 87px;
+
+  padding:
+    15px
+    3px
+    12px;
+
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.pet-screen-label,
+.pet-screen-subtitle {
+  display: block;
+
+  font-family:
+    var(--terminal-font);
+
+  font-weight: 700;
+}
+
+.pet-screen-label {
+  color:
+    var(--phosphor-dim);
+
+  font-size: 7px;
+
+  letter-spacing: 1.8px;
+}
+
+.pet-screen-header h2 {
+  margin:
+    5px
+    0;
+
+  color:
+    var(--phosphor-bright);
+
+  font-family:
+    var(--display-font);
+
+  font-size: 25px;
+  font-weight: 900;
+
+  line-height: 1;
+
+  letter-spacing: 0.6px;
+
+  text-shadow:
+    0 0 8px
+    rgba(130, 255, 110, 0.28);
+}
+
+.pet-screen-subtitle {
+  color:
+    var(--phosphor-dim);
+
+  font-size: 6px;
+
+  letter-spacing: 1.2px;
+}
+
+.pet-screen-level {
+  text-align: right;
+
+  font-family:
+    var(--terminal-font);
+}
+
+.pet-screen-level span {
+  display: block;
+
+  margin-bottom: 2px;
+
+  color:
+    var(--phosphor-dim);
+
+  font-size: 6px;
+
+  letter-spacing: 1px;
+}
+
+.pet-screen-level strong {
+  color:
+    var(--phosphor-bright);
+
+  font-size: 26px;
+
+  line-height: 1;
+}
+
+
+/* =========================================================
+   CHARACTER STAGE
+   ========================================================= */
+
+.pet-screen-stage {
+  position: relative;
+
+  width: 100%;
+  height: 350px;
+
+  overflow: hidden;
+
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+
+  image-rendering: pixelated;
+
+  border:
+    2px solid
+    rgba(126,255,110,0.42);
+
+  border-radius:8px;
+}
+
+
+/* слабое фоновое свечение */
+
+.pet-screen-stage-glow {
+  position: absolute;
+
+  width: 250px;
+  height: 180px;
+
+  left: 50%;
+  bottom: -65px;
+
+  transform:
+    translateX(-50%);
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      ellipse,
+      rgba(98, 255, 82, 0.08),
+      transparent 68%
+    );
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   STAGE CORNERS
+   ========================================================= */
+
+.pet-screen-corner {
+  position: absolute;
+
+  width: 22px;
+  height: 22px;
+
+  z-index: 20;
+
+  opacity: 0.55;
+
+  pointer-events: none;
+}
+
+.corner-top-left {
+  left: 8px;
+  top: 8px;
+
+  border-left:
+    2px solid
+    var(--phosphor-dim);
+
+  border-top:
+    2px solid
+    var(--phosphor-dim);
+}
+
+.corner-top-right {
+  right: 8px;
+  top: 8px;
+
+  border-right:
+    2px solid
+    var(--phosphor-dim);
+
+  border-top:
+    2px solid
+    var(--phosphor-dim);
+}
+
+.corner-bottom-left {
+  left: 8px;
+  bottom: 8px;
+
+  border-left:
+    2px solid
+    var(--phosphor-dim);
+
+  border-bottom:
+    2px solid
+    var(--phosphor-dim);
+}
+
+.corner-bottom-right {
+  right: 8px;
+  bottom: 8px;
+
+  border-right:
+    2px solid
+    var(--phosphor-dim);
+
+  border-bottom:
+    2px solid
+    var(--phosphor-dim);
+}
+
+
+/* =========================================================
+   CYBER FOX — CANVAS PLAYER
+   ========================================================= */
+
+/*
+ * Это единственный контейнер персонажа.
+ *
+ * Никаких старых:
+ * .fox-sheet
+ * .fox-frame
+ * .fox-sprite-player
+ * .fox-sprite-image
+ *
+ * больше нет.
+ */
+
+.fox-animation {
+  position: absolute;
+
+  z-index: 10;
+
+  width: 243px;
+  height: 243px;
+
+  left: 50%;
+  bottom: 66px;
+
+  transform: translateX(-50%);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  pointer-events: none;
+}
+
+
+.fox-animation-canvas {
+  width: 243px;
+  height: 243px;
+
+  display: block;
+
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+
+  transform: translateY(50px);
+}
+
+
+/*
+ * Слабая подсветка под лапами.
+ */
+
+.fox-floor-light {
+  position: absolute;
+
+  z-index: -1;
+
+  left: 50%;
+  bottom: 10px;
+
+  width: 145px;
+  height: 22px;
+
+  transform:
+    translateX(-50%);
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      ellipse,
+      rgba(100, 255, 80, 0.13),
+      transparent 70%
+    );
+
+  filter:
+    blur(5px);
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   STAGE FOOTER
+   ========================================================= */
+
+.pet-screen-stage-footer {
+  position: absolute;
+
+  z-index: 30;
+
+  left: 13px;
+  right: 13px;
+  bottom: 11px;
+
+  display: flex;
+  justify-content: space-between;
+
+  color:
+    var(--phosphor-dim);
+
+  font-family:
+    var(--terminal-font);
+
+  font-size: 6px;
+  font-weight: 700;
+
+  letter-spacing: 0.7px;
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   EXPERIENCE
+   ========================================================= */
+
+.pet-screen-xp {
+  margin-top: 10px;
+
+  padding: 12px;
+
+  border:
+    2px solid
+    rgba(126, 255, 110, 0.34);
+
+  border-radius: 7px;
+
+  background:
+    rgba(4, 14, 7, 0.88);
+}
+
+.pet-screen-xp-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+
+  font-family:
+    var(--terminal-font);
+}
+
+.pet-screen-xp-head > div {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+}
+
+.pet-screen-xp-head span {
+  color:
+    var(--phosphor-dim);
+
+  font-size: 7px;
+
+  letter-spacing: 1px;
+}
+
+.pet-screen-xp-head strong {
+  color:
+    var(--phosphor-mid);
+
+  font-size: 8px;
+}
+
+.pet-screen-xp-head b {
+  color:
+    var(--phosphor-bright);
+
+  font-size: 9px;
+}
+
+.pet-screen-xp-track {
+  position: relative;
+
+  height: 13px;
+
+  margin-top: 10px;
+
+  overflow: hidden;
+
+  border:
+    1px solid
+    rgba(126, 255, 110, 0.35);
+
+  background: #020604;
+}
+
+.pet-screen-xp-value {
+  height: 100%;
+
+  background:
+    linear-gradient(
+      90deg,
+      #2d7033,
+      #82f76e
+    );
+
+  box-shadow:
+    0 0 8px
+    rgba(105, 255, 91, 0.3);
+
+  transition:
+    width
+    0.3s
+    ease;
+}
+
+.pet-screen-xp-grid {
+  position: absolute;
+
+  inset: 0;
+
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0,
+      transparent 18px,
+      rgba(1, 5, 2, 0.82) 19px,
+      rgba(1, 5, 2, 0.82) 20px
+    );
+}
+
+.pet-screen-xp-next {
+  margin-top: 6px;
+
+  display: flex;
+  justify-content: space-between;
+
+  color:
+    var(--phosphor-dim);
+
+  font-family:
+    var(--terminal-font);
+
+  font-size: 6px;
+
+  letter-spacing: 0.6px;
+}
+
+
+/* =========================================================
+   STATS
+   ========================================================= */
+
+.pet-screen-stats {
+  margin-top: 9px;
+
+  padding: 13px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  border:
+    2px solid
+    rgba(126, 255, 110, 0.25);
+
+  border-radius: 7px;
+
+  background:
+    rgba(3, 12, 6, 0.85);
+}
+
+.pet-screen-stat-head {
+  margin-bottom: 6px;
+
+  display: flex;
+  justify-content: space-between;
+
+  font-family:
+    var(--terminal-font);
+
+  font-size: 8px;
+}
+
+.pet-screen-stat-head span {
+  color:
+    var(--phosphor-dim);
+}
+
+.pet-screen-stat-head strong {
+  color:
+    var(--phosphor-mid);
+}
+
+.pet-screen-stat-track {
+  height: 6px;
+
+  overflow: hidden;
+
+  background:
+    rgba(36, 83, 39, 0.34);
+}
+
+.pet-screen-stat-value {
+  height: 100%;
+
+  background:
+    var(--phosphor-mid);
+
+  box-shadow:
+    0 0 6px
+    rgba(109, 255, 94, 0.28);
+
+  transition:
+    width
+    0.3s
+    ease;
+}
+
+
+/* =========================================================
+   ACTION BUTTONS
+   ========================================================= */
+
+.pet-screen-actions {
+  margin-top: 9px;
+
+  display: grid;
+
+  grid-template-columns:
+    1fr
+    1fr;
+
+  gap: 9px;
+}
+
+.pet-screen-actions button {
+  min-height: 64px;
+
+  padding:
+    10px
+    11px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  border:
+    2px solid
+    rgba(128, 255, 111, 0.42);
+
+  border-radius: 7px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(7, 25, 10, 0.98),
+      rgba(2, 8, 4, 0.98)
+    );
+
+  color:
+    var(--phosphor-bright);
+
+  text-align: left;
+
+  cursor: pointer;
+}
+
+.pet-screen-actions button:active {
+  transform:
+    translateY(1px);
+
+  border-color:
+    var(--phosphor-bright);
+
+  background:
+    rgba(16, 45, 18, 0.98);
+}
+
+.pet-screen-action-icon {
+  width: 31px;
+  height: 31px;
+
+  flex:
+    0
+    0
+    31px;
+
+  display: grid;
+  place-items: center;
+
+  border:
+    1px solid
+    rgba(126, 255, 110, 0.55);
+
+  border-radius: 50%;
+
+  color:
+    var(--hot-bright);
+
+  font-family:
+    var(--terminal-font);
+
+  font-size: 17px;
+}
+
+.pet-screen-actions strong {
+  display: block;
+
+  font-family:
+    var(--display-font);
+
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.pet-screen-actions small {
+  display: block;
+
+  margin-top: 4px;
+
+  color:
+    var(--phosphor-dim);
+
+  font-family:
+    var(--terminal-font);
+
+  font-size: 6px;
+}
+
+
+/* =========================================================
+   EVOLUTION
+   ========================================================= */
+
+.pet-screen-evolution {
+  margin-top: 9px;
+
+  padding: 13px;
+
+  border:
+    2px solid
+    rgba(255, 123, 57, 0.32);
+
+  border-radius: 7px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(31, 14, 6, 0.55),
+      rgba(3, 11, 5, 0.92)
+    );
+}
+
+.pet-screen-evolution-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pet-screen-evolution-head span {
+  display: block;
+
+  color:
+    var(--phosphor-dim);
+
+  font-family:
+    var(--terminal-font);
+
+  font-size: 6px;
+
+  letter-spacing: 1.2px;
+}
+
+.pet-screen-evolution-head strong {
+  display: block;
+
+  margin-top: 5px;
+
+  color:
+    var(--hot-bright);
+
+  font-family:
+    var(--display-font);
+
+  font-size: 15px;
+  font-weight: 900;
+}
+
+.pet-screen-evolution-head b {
+  color:
+    var(--hot);
+
+  font-family:
+    var(--terminal-font);
+
+  font-size: 13px;
+}
+
+.pet-screen-requirements {
+  margin-top: 12px;
+
+  padding-top: 10px;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 8px;
+
+  border-top:
+    1px solid
+    rgba(255, 123, 57, 0.18);
+
+  color:
+    var(--phosphor-dim);
+
+  font-family:
+    var(--terminal-font);
+
+  font-size: 7px;
+}
+
+.pet-screen-requirements > div {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.pet-screen-requirements span {
+  color:
+    var(--hot);
+}
+
+.pet-screen-requirements .complete {
+  color:
+    var(--phosphor-mid);
+}
+
+
+/* =========================================================
+   CYBER FOX — PIXELORAMA 128×128
+   ========================================================= */
+
+.fox-animation {
+  position: absolute;
+
+  z-index: 10;
+
+  width: 200px;
+  height: 200px;
+
+  left: 50%;
+
+  bottom: 25px;
+
+  transform: translateX(-50%);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  pointer-events: none;
+}
+
+.fox-sprite-layer {
+  position: relative;
+
+  width: 243px;
+  height: 243px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: visible;
+}
+/*
+ * ВАЖНО:
+ *
+ * HTML Canvas:
+ * 128 × 128 физических пикселей.
+ *
+ * На экране увеличиваем ровно ×2:
+ * 128 × 2 = 256.
+ *
+ * Это идеальный integer scale
+ * для pixel art.
+ */
+.fox-animation-canvas {
+  display: block;
+
+  width: 243px;
+  height: 243px;
+
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+
+  transform: translateY(12px);
+
+  position: relative;
+  z-index: 3;
+
+  filter:
+    brightness(0.98)
+    saturate(1.05)
+    drop-shadow(0 0 10px rgba(90, 255, 120, 0.10))
+    drop-shadow(10px 0 16px rgba(255, 90, 30, 0.08));
+}
+
+.fox-overlay {
+  position: absolute;
+
+  inset: -32px;
+
+  pointer-events: none;
+
+  z-index: 2;
+}
+
+/* Общая мягкая тень сверху и по краям */
+.fox-overlay-shadow {
+  background:
+    radial-gradient(
+      circle at 50% 42%,
+      rgba(0, 0, 0, 0.00) 0%,
+      rgba(0, 0, 0, 0.03) 42%,
+      rgba(0, 0, 0, 0.10) 72%,
+      rgba(0, 0, 0, 0.18) 100%
+    );
+
+  filter: blur(14px);
+  opacity: 0.8;
+}
+
+/* Зелёный свет комнаты снизу */
+.fox-overlay-green {
+  background:
+    radial-gradient(
+      ellipse at 50% 82%,
+      rgba(120, 255, 110, 0.22) 0%,
+      rgba(120, 255, 110, 0.12) 24%,
+      rgba(120, 255, 110, 0.05) 44%,
+      rgba(120, 255, 110, 0.00) 72%
+    );
+
+  filter: blur(18px);
+  opacity: 0.85;
+  mix-blend-mode: screen;
+}
+
+/* Красно-оранжевый неоновый боковой свет */
+.fox-overlay-red {
+  background:
+    radial-gradient(
+      ellipse at 78% 40%,
+      rgba(255, 90, 25, 0.18) 0%,
+      rgba(255, 90, 25, 0.10) 18%,
+      rgba(255, 90, 25, 0.03) 36%,
+      rgba(255, 90, 25, 0.00) 62%
+    );
+
+  filter: blur(20px);
+  opacity: 0.7;
+  mix-blend-mode: screen;
+}
+
+/* Лёгкий атмосферный дымок */
+.fox-overlay-smoke {
+  background:
+    radial-gradient(
+      ellipse at 35% 30%,
+      rgba(160, 255, 180, 0.04) 0%,
+      rgba(160, 255, 180, 0.00) 45%
+    ),
+    radial-gradient(
+      ellipse at 72% 60%,
+      rgba(255, 140, 90, 0.035) 0%,
+      rgba(255, 140, 90, 0.00) 42%
+    ),
+    radial-gradient(
+      ellipse at 50% 75%,
+      rgba(120, 255, 120, 0.03) 0%,
+      rgba(120, 255, 120, 0.00) 38%
+    );
+
+  filter: blur(20px);
+  opacity: 0.7;
+}
+/* Свет под лапами */
+
+.fox-floor-light {
+  position: absolute;
+
+  z-index: -1;
+
+  left: 50%;
+  bottom: 12px;
+
+  width: 135px;
+  height: 20px;
+
+  transform:
+    translateX(-50%);
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      ellipse,
+      rgba(
+        100,
+        255,
+        80,
+        0.13
+      ),
+      transparent 70%
+    );
+
+  filter:
+    blur(5px);
+
+  pointer-events: none;
+}

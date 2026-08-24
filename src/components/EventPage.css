@@ -1,0 +1,313 @@
+.event-page {
+  padding: 18px;
+  color: #b8ffb8;
+  font-family: var(--terminal-font);
+}
+
+
+/* HEADER */
+
+.event-header {
+
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+
+  margin-bottom:20px;
+
+}
+
+
+.event-label {
+
+  display:block;
+
+  font-size:9px;
+
+  letter-spacing:3px;
+
+  opacity:.6;
+
+}
+
+
+
+.event-header h2 {
+
+  margin:8px 0 0;
+
+  font-size:26px;
+
+  letter-spacing:2px;
+
+}
+
+
+
+.event-status {
+
+  color:#75ff75;
+
+  font-size:10px;
+
+  border:
+
+  1px solid rgba(100,255,100,.35);
+
+  padding:6px 10px;
+
+}
+
+
+
+
+
+/* LIST */
+
+.event-list {
+
+  display:flex;
+
+  flex-direction:column;
+
+  gap:12px;
+
+}
+
+
+
+
+
+
+/* CARD */
+
+.event-card {
+
+
+  width:100%;
+
+  min-height:110px;
+
+
+  display:flex;
+
+  align-items:center;
+
+
+  background:
+
+  rgba(0,20,0,.55);
+
+
+  border:
+
+  1px solid rgba(90,255,90,.45);
+
+
+  color:#d5ffd5;
+
+
+  padding:14px;
+
+
+  text-align:left;
+
+
+  position:relative;
+
+
+  overflow:hidden;
+
+
+}
+
+
+
+.event-card::before {
+
+  content:"";
+
+  position:absolute;
+
+  inset:0;
+
+
+  background:
+
+  linear-gradient(
+
+    90deg,
+
+    transparent,
+
+    rgba(80,255,80,.08),
+
+    transparent
+
+  );
+
+
+  transform:translateX(-100%);
+
+
+  animation:eventScan 5s infinite;
+
+}
+
+
+
+@keyframes eventScan {
+
+  0% {
+    transform:translateX(-100%);
+  }
+
+  30% {
+    transform:translateX(100%);
+  }
+
+  100% {
+    transform:translateX(100%);
+  }
+
+}
+
+
+
+
+
+.event-icon {
+
+
+  width:55px;
+
+  height:55px;
+
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:center;
+
+
+  border:
+
+  1px solid rgba(100,255,100,.3);
+
+
+  margin-right:14px;
+
+
+  font-size:22px;
+
+
+}
+
+
+
+
+
+.event-content {
+
+
+  flex:1;
+
+
+}
+
+
+
+
+.event-content strong {
+
+
+  display:block;
+
+
+  color:#79ff79;
+
+
+  font-size:11px;
+
+
+  letter-spacing:1px;
+
+
+}
+
+
+
+
+
+.event-content h3 {
+
+
+  margin:
+
+  5px 0;
+
+
+  font-size:18px;
+
+
+  color:#ffffff;
+
+
+}
+
+
+
+
+.event-content p {
+
+
+  margin:0;
+
+
+  font-size:12px;
+
+
+  opacity:.65;
+
+
+}
+
+
+
+
+
+.event-content span {
+
+
+  display:block;
+
+
+  margin-top:8px;
+
+
+  color:#ff9b45;
+
+
+  font-size:12px;
+
+
+}
+
+
+
+
+
+.event-arrow {
+
+
+  font-size:28px;
+
+
+  color:#70ff70;
+
+
+  opacity:.7;
+
+
+}
